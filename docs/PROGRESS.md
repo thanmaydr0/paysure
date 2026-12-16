@@ -88,6 +88,8 @@
 - Added the Render Blueprint for the API, static site, and daily reminder cron. Added the Supabase schema guard documentation, a direct-database reminder runner, and the six-check deployment verification script. The exact dashboard sequence and failure checklist are in `docs/DEPLOYMENT.md`.
 - Grouped the services under a new Render project `Paysure` and `production` environment, leaving the existing Render project and unrelated static sites untouched.
 - Inspected the connected Supabase `Paysure` project read-only: all nine application tables already exist, each has RLS enabled with zero policies, and the tables contain existing data. Did not rerun schema or seed on that database.
+- Disabled Supabase's Data API in the project dashboard and confirmed the saved toggle is off.
+- Render rejected the full Blueprint plan because the scheduled cron requires billing details. The user declined the paid cron for now, so `render.api-site.yaml` is the free-only initial plan; the full cron definition remains in `render.yaml` for later authorization.
 - Added production JWT-secret validation, 1 MiB request-body limit, security headers, safe JSON application logs, and the psycopg prepared-statement setting for Supabase transaction-pooler connections.
 - Verified `render.yaml` parses as YAML and passes Render's current JSON Schema. Ruff check, Ruff formatting check, and mypy completed successfully in the last run.
 - Verification was intentionally stopped when the user asked to skip tests. The latest pytest run reached 35% before interruption; the previous run completed 202 tests but failed the configured `app/core` coverage threshold. Frontend tests/build and the localhost deployment-verification script were not run for this deployment task.

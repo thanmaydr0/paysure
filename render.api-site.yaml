@@ -1,0 +1,80 @@
+projects:
+  - name: Paysure
+    environments:
+      - name: production
+        services:
+          - type: web
+            name: payassured-api
+            runtime: python
+            rootDir: backend
+            plan: free
+            buildCommand: pip install -r requirements.txt
+            startCommand: 'uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"'
+            healthCheckPath: /health
+            envVars:
+              - key: PYTHON_VERSION
+                value: "3.11.11"
+              - key: ENVIRONMENT
+                value: production
+              - key: DATABASE_URL
+                sync: false
+              - key: DB_DISABLE_PREPARED
+                value: "false"
+              - key: JWT_SECRET
+                generateValue: true
+              - key: CRON_SECRET
+                generateValue: true
+              - key: CORS_ORIGINS
+                # Verify this URL and replace it with Render's actual static-site URL after the first deploy.
+                value: https://payassured-web.onrender.com
+              - key: FRONTEND_BASE_URL
+                value: https://payassured-web.onrender.com
+              - key: MAIL_BACKEND
+                value: smtp
+              - key: SMTP_HOST
+                sync: false
+              - key: SMTP_PORT
+                value: "587"
+              - key: SMTP_USERNAME
+                sync: false
+              - key: SMTP_PASSWORD
+                sync: false
+              - key: SMTP_FROM
+                sync: false
+              - key: SMTP_USE_TLS
+                value: "true"
+              - key: REMINDER_SCHEDULER
+                value: "false"
+
+          - type: web
+            name: payassured-web
+            runtime: static
+            rootDir: frontend
+            buildCommand: npm ci && npm run build
+            staticPublishPath: dist
+            envVars:
+              - key: VITE_API_BASE_URL
+                # Verify this URL and replace it with Render's actual API URL after the first deploy.
+                value: https://payassured-api.onrender.com
+              - key: VITE_SHOW_DEMO_HINT
+                value: "false"
+            headers:
+              - path: /*
+                name: X-Content-Type-Options
+                value: nosniff
+              - path: /*
+                name: X-Frame-Options
+                value: DENY
+              - path: /*
+                name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - path: /*
+                name: Permissions-Policy
+                value: camera=(), microphone=(), geolocation=()
+              - path: /*
+                name: Strict-Transport-Security
+                value: max-age=31536000; includeSubDomains
+            routes:
+              - type: rewrite
+                source: /*
+                destination: /index.html

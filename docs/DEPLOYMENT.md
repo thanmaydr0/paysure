@@ -4,6 +4,8 @@ This guide deploys the FastAPI API and React site to Render, with Supabase Postg
 
 The API is configured on Render's Free plan for an assignment/demo deployment. Render documents Free services as unsuitable for production workloads: they can sleep, restart, and have networking limits. The cron job is not Free; its smallest plan is billed while it runs and has a $1/month minimum. The static site is Free. Check the current [Render Free plan limitations](https://render.com/docs/free) and [cron billing](https://render.com/docs/cronjobs#compute-plans-and-billing) before applying the Blueprint.
 
+The initial free deployment uses [`render.api-site.yaml`](../render.api-site.yaml), which creates `Paysure/production` with only the API and static site. The daily reminders cron remains defined in `render.yaml` but is pending because Render requires billing details for its minimum $1/month cron plan and the user chose to leave reminders pending. Once the paid cron is authorized, change the Blueprint path to `render.yaml` and sync it.
+
 ## 1. Create and secure Supabase Postgres
 
 1. In the Supabase Dashboard, create a project and choose a strong database password. Keep the password in a password manager; do not put it in the repo.
@@ -40,14 +42,14 @@ The Blueprint uses the Session pooler on port `5432` by default. If you switch t
 
 From the Render Dashboard:
 
-1. Open **New → Blueprint**, connect the repository, select the branch containing `render.yaml`, and confirm the Blueprint path is `render.yaml` at the repository root. The Blueprint plan creates the separate Render project `Paysure` and its `production` environment.
-2. Review the three service names and commands before applying:
+1. Open **New → Blueprint**, connect the repository, select the branch containing the Blueprint, and set the path to `render.api-site.yaml` at the repository root. The Blueprint plan creates the separate Render project `Paysure` and its `production` environment.
+2. For the initial free deploy, set the Blueprint path to `render.api-site.yaml`. Review the API and static-site names and commands:
 
    | Service | Type / plan | Root directory | Build command | Start command |
    | --- | --- | --- | --- | --- |
    | `payassured-api` | Python web / `Free` | `backend` | `pip install -r requirements.txt` | `uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips="*"` |
    | `payassured-web` | Static site / Free | `frontend` | `npm ci && npm run build` | Render serves `dist` |
-   | `payassured-reminders` | Python cron / `0.5c-512mb` | `backend` | `pip install -r requirements.txt` | `python -m scripts.run_reminders` |
+   | `payassured-reminders` | Python cron / `0.5c-512mb` — pending billing | `backend` | `pip install -r requirements.txt` | `python -m scripts.run_reminders` |
 
    The static site's Blueprint field is `staticPublishPath: dist` (Render's field name for the publish path). It has the SPA rewrite `/* → /index.html` and the security response headers in `render.yaml`.
 
@@ -70,7 +72,7 @@ From the Render Dashboard:
 
    Render may choose a different subdomain if a name is unavailable. The initial values let the services build; after the first deploy, read the actual public URLs from each service's **Settings** page and complete Step 4 below. `CORS_ORIGINS` must be the static site's exact origin, with `https://` and no trailing slash. `VITE_API_BASE_URL` must be the API's exact origin, with `https://` and no trailing slash.
 
-5. Apply the Blueprint. Select Oregon for the API and cron if Render asks for a region; the static site has no compute region. Watch all three deploys until they finish.
+5. Apply the API/site Blueprint. Select Oregon for the API if Render asks for a region; the static site has no compute region. Watch both deploys until they finish. Do not add or sync the cron while billing is pending.
 
 The web start command enables Uvicorn proxy-header handling and trusts forwarded headers from Render's ingress, as required for client IP/scheme awareness. `/docs`, `/redoc`, and `/openapi.json` remain enabled for the assignment; this configuration does not disable Swagger's interactive controls.
 
@@ -136,15 +138,14 @@ Use the same demo password that was supplied to `scripts.seed`.
 
 ## 9. Exact dashboard checklist
 
-1. **Supabase → New project:** choose the organization and region, set a strong database password, wait for project status to become healthy, and open **Connect**.
-2. **Supabase → Connect:** copy the **Session pooler** URI using port `5432`; store it securely. In the ignored local `.env`, set `DATABASE_URL` and a strong `SEED_DEMO_PASSWORD`.
-3. **Local schema and seed:** from `backend`, run `python -m scripts.apply_schema`, then `python -m scripts.seed`. Confirm both commands report completion. In **Project Settings → Integrations → Data API**, switch **Enable Data API** off.
-4. **Push repo:** commit and push the deployment changes to the branch Render will deploy. Render cannot read unpushed local files.
-5. **Render → New → Blueprint:** connect the repository, choose the branch, use the root `render.yaml`, confirm names, then review the API, static site, and cron resources.
-6. **Blueprint environment values:** enter the Supabase Session pooler URI for `DATABASE_URL`; enter your SMTP provider's host, username/password if used, and verified `SMTP_FROM`. Keep `PYTHON_VERSION=3.11.11`, `ENVIRONMENT=production`, `MAIL_BACKEND=smtp`, `SMTP_PORT=587`, `SMTP_USE_TLS=true`, `DB_DISABLE_PREPARED=false`, and `REMINDER_SCHEDULER=false`. Leave the generated `JWT_SECRET` and `CRON_SECRET` in Render. Do not add credentials to YAML.
-7. **Plans and deploy:** choose `Free` for `payassured-api`, no plan for `payassured-web`, and `0.5c-512mb` for `payassured-reminders`. Confirm the cron is `30 3 * * *` UTC. Review Render's cron charge (minimum $1/month), then apply.
-8. **After the first deploy, update CORS:** copy the actual `payassured-web` public URL. In API **Environment**, set `CORS_ORIGINS` and `FRONTEND_BASE_URL` to that exact origin. Save and deploy the API.
-9. **After the first deploy, update Vite:** copy the actual `payassured-api` public URL. In static site **Environment**, set `VITE_API_BASE_URL` to that origin and choose **Save, rebuild, and deploy**.
-10. **Enable reminder delivery:** sign in, set real recipients, enable reminders, and manually trigger the cron once. Confirm a successful run.
-11. **Run production verification:** execute `scripts/verify_deployment.py` with the two actual URLs and enter the seeded demo password at the masked prompt. All six checks should print `PASS`.
-12. **Keep the dashboard URLs handy:** API `/docs` and `/health`; site root; Render API, static site, and cron Logs/Runs; Supabase SQL Editor and Database Logs.
+1. **Supabase:** use the existing healthy `Paysure` project. It already has the nine expected application tables, RLS enabled with no policies, and existing data; do not rerun schema or seed on it. The Supabase Data API is now disabled.
+2. **Supabase → Connect:** use the **Session pooler** URI on port `5432`; keep it in the ignored local `.env` and enter it only in Render's API environment. Use port `6543` only with `DB_DISABLE_PREPARED=true`.
+3. **Push repo:** commit `2bdd92d` is on `main`, so Render can read the Blueprint files.
+4. **Render → New → Blueprint:** connect `https://github.com/thanmaydr0/paysure`, choose branch `main`, set the Blueprint path to `render.api-site.yaml`, then review the `Paysure/production` project and its API and static-site services. Existing Render projects are left untouched.
+5. **Blueprint environment values:** enter the Supabase Session pooler URI for `DATABASE_URL`; use the SMTP provider's host, username/password if used, and verified `SMTP_FROM`. Keep `PYTHON_VERSION=3.11.11`, `ENVIRONMENT=production`, `MAIL_BACKEND=smtp`, `SMTP_PORT=587`, `SMTP_USE_TLS=true`, `DB_DISABLE_PREPARED=false`, and `REMINDER_SCHEDULER=false`. Leave generated `JWT_SECRET` and `CRON_SECRET` in Render. Do not add credentials to YAML.
+6. **Plans and deploy:** choose `Free` for `payassured-api` and no compute plan for `payassured-web`. The reminders cron is deferred; its `0.5c-512mb` plan has a $1/month minimum and requires active billing.
+7. **After the first deploy, update CORS:** copy the actual `payassured-web` public URL. In API **Environment**, set `CORS_ORIGINS` and `FRONTEND_BASE_URL` to that exact origin. Save and deploy the API.
+8. **After the first deploy, update Vite:** copy the actual `payassured-api` public URL. In static site **Environment**, set `VITE_API_BASE_URL` to that origin and choose **Save, rebuild, and deploy**.
+9. **Run production verification:** execute `scripts/verify_deployment.py` with the two actual URLs and enter the seeded demo password at the masked prompt. All six checks should print `PASS`.
+10. **When billing is authorized:** switch the Blueprint path to `render.yaml`, plan and review the addition of `payassured-reminders`, then approve that sync. Configure recipients and test a run.
+11. **Keep the dashboard URLs handy:** API `/docs` and `/health`; site root; Render API, static site, and cron Logs/Runs; Supabase SQL Editor and Database Logs.
