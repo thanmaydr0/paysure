@@ -1,6 +1,6 @@
 # Production Deployment
 
-This guide deploys the FastAPI API and React site to Render, with Supabase Postgres. The Blueprint is in [`render.yaml`](../render.yaml). It creates `payassured-api`, `payassured-web`, and the daily `payassured-reminders` cron job.
+This guide deploys the FastAPI API and React site to Render, with Supabase Postgres. The Blueprint is in [`render.yaml`](../render.yaml). It creates a new Render project named `Paysure` with a `production` environment containing `payassured-api`, `payassured-web`, and the daily `payassured-reminders` cron job. It leaves the existing `My project` and its services untouched.
 
 The API is configured on Render's Free plan for an assignment/demo deployment. Render documents Free services as unsuitable for production workloads: they can sleep, restart, and have networking limits. The cron job is not Free; its smallest plan is billed while it runs and has a $1/month minimum. The static site is Free. Check the current [Render Free plan limitations](https://render.com/docs/free) and [cron billing](https://render.com/docs/cronjobs#compute-plans-and-billing) before applying the Blueprint.
 
@@ -40,7 +40,7 @@ The Blueprint uses the Session pooler on port `5432` by default. If you switch t
 
 From the Render Dashboard:
 
-1. Open **New → Blueprint**, connect the repository, select the branch containing `render.yaml`, and confirm the Blueprint path is `render.yaml` at the repository root.
+1. Open **New → Blueprint**, connect the repository, select the branch containing `render.yaml`, and confirm the Blueprint path is `render.yaml` at the repository root. The Blueprint plan creates the separate Render project `Paysure` and its `production` environment.
 2. Review the three service names and commands before applying:
 
    | Service | Type / plan | Root directory | Build command | Start command |
