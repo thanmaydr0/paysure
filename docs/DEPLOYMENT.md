@@ -6,6 +6,8 @@ The API is configured on Render's Free plan for an assignment/demo deployment. R
 
 The initial free deployment uses [`render.api-site.yaml`](../render.api-site.yaml), which creates `Paysure/production` with only the API and static site. The daily reminders cron remains defined in `render.yaml` but is pending because Render requires billing details for its minimum $1/month cron plan and the user chose to leave reminders pending. Once the paid cron is authorized, change the Blueprint path to `render.yaml` and sync it.
 
+The live API is [payassured-api.onrender.com](https://payassured-api.onrender.com) and the live site is [payassured-web.onrender.com](https://payassured-web.onrender.com). The active Render Blueprint is `Paysure production`, using `render.api-site.yaml` from `main`.
+
 ## 1. Create and secure Supabase Postgres
 
 1. In the Supabase Dashboard, create a project and choose a strong database password. Keep the password in a password manager; do not put it in the repo.
@@ -140,7 +142,7 @@ Use the same demo password that was supplied to `scripts.seed`.
 
 1. **Supabase:** use the existing healthy `Paysure` project. It already has the nine expected application tables, RLS enabled with no policies, and existing data; do not rerun schema or seed on it. The Supabase Data API is now disabled.
 2. **Supabase → Connect:** use the **Session pooler** URI on port `5432`; keep it in the ignored local `.env` and enter it only in Render's API environment. Use port `6543` only with `DB_DISABLE_PREPARED=true`.
-3. **Push repo:** commit `2bdd92d` is on `main`, so Render can read the Blueprint files.
+3. **Push repo:** commit `d218236` is on `main`, so Render can read the Blueprint files.
 4. **Render → New → Blueprint:** connect `https://github.com/thanmaydr0/paysure`, choose branch `main`, set the Blueprint path to `render.api-site.yaml`, then review the `Paysure/production` project and its API and static-site services. Existing Render projects are left untouched.
 5. **Blueprint environment values:** enter the Supabase Session pooler URI for `DATABASE_URL`; use the SMTP provider's host, username/password if used, and verified `SMTP_FROM`. Keep `PYTHON_VERSION=3.11.11`, `ENVIRONMENT=production`, `MAIL_BACKEND=smtp`, `SMTP_PORT=587`, `SMTP_USE_TLS=true`, `DB_DISABLE_PREPARED=false`, and `REMINDER_SCHEDULER=false`. Leave generated `JWT_SECRET` and `CRON_SECRET` in Render. Do not add credentials to YAML.
 6. **Plans and deploy:** choose `Free` for `payassured-api` and no compute plan for `payassured-web`. The reminders cron is deferred; its `0.5c-512mb` plan has a $1/month minimum and requires active billing.

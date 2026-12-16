@@ -70,17 +70,14 @@
 - Backend quality checks pass: Ruff, Ruff format check (56 files), and mypy (38 source files). The randomized SQL/Decimal parity test covers 200 seeded subscriptions; concurrent assignment and idempotent renewal race tests are included.
 - Frontend verification passes: Vitest 102 tests across 10 files with 98.75% statements, 95.43% branches, 100% functions, and 99.30% lines; ESLint, TypeScript, Prettier, generated OpenAPI type freshness, and Vite production build pass.
 - Playwright passes 15 browser flows against an isolated seeded PostgreSQL schema. The axe audit reports zero serious/critical violations, viewport checks pass at 360px and 1440px, and the focused asset-detail screenshot flow passes after dismissing transient success toasts. Reviewed the final asset-detail screenshots at mobile and desktop sizes.
-- Repository secret scan reports clean: no tracked `.env`, zero findings across 227 project files, and no commits exist in Git history to inspect. `npm audit` reports zero vulnerabilities.
+- The last recorded repository secret scan was clean with no tracked `.env` and zero findings across 227 project files. A rerun during deployment could not start because `detect-secrets` is not installed in the current Python environment. The ignored `.env` is not tracked and no secret values were added to deployment files. `npm audit` previously reported zero vulnerabilities.
 - Windows-specific verification uses the selector event loop for the seeded E2E server and invokes npm through Node without shell wrappers. The first full aggregate run exposed an ambiguous Playwright locator in the employee flow; the selector now targets the filter-bar control, and the focused employee flow passes. Importing Uvicorn after the selector policy is installed also removed the intermittent Proactor connection-reset traceback in the focused rerun. The latest aggregate run was stopped at the user's request to skip tests.
 
 ## Left
 
 - Build the remaining `/settings/profile` page.
 
-- Publish to a candidate-owned public GitHub repository and provide the repository URL.
-- Deploy to a public hosting target and provide its URL, if desired.
 - Docker image builds and Compose startup remain unverified because Docker is unavailable in this environment.
-- Re-run the dashboard HTTP smoke against the seeded Supabase project when it is active and its connector is available to this workspace; current attempts stopped before endpoint requests.
 - Candidate identity and contact details still need to be entered in the final submission.
 
 ## Production deployment preparation — 2026-12-16
@@ -90,7 +87,11 @@
 - Inspected the connected Supabase `Paysure` project read-only: all nine application tables already exist, each has RLS enabled with zero policies, and the tables contain existing data. Did not rerun schema or seed on that database.
 - Disabled Supabase's Data API in the project dashboard and confirmed the saved toggle is off.
 - Render rejected the full Blueprint plan because the scheduled cron requires billing details. The user declined the paid cron for now, so `render.api-site.yaml` is the free-only initial plan; the full cron definition remains in `render.yaml` for later authorization.
+- Deployed commit `d218236` to the new Render project `Paysure` / `production` (project `prj-dch67iqvcj2c73a1uctg`). The API is live at `https://payassured-api.onrender.com`; the static site is live at `https://payassured-web.onrender.com`. Existing Render services were untouched.
+- Set the API `CORS_ORIGINS` and `FRONTEND_BASE_URL` to the live site origin, and the site's `VITE_API_BASE_URL` to the live API origin. Both follow-up deploys completed live.
+- Live public smoke checks passed: API `/health`, `/docs`, CORS preflight from the static origin, and `/assets/1` SPA fallback. API and static security headers are present. The authenticated `/health/db`, demo login, and dashboard checks were not run because the user asked to skip tests and no demo password is configured in the ignored local `.env`.
+- `SMTP_HOST`, `SMTP_USERNAME`, `SMTP_PASSWORD`, and `SMTP_FROM` were blank in the local configuration and left blank in Render; email delivery is not configured yet. The paid reminder cron remains pending by the user's choice.
 - Added production JWT-secret validation, 1 MiB request-body limit, security headers, safe JSON application logs, and the psycopg prepared-statement setting for Supabase transaction-pooler connections.
 - Verified `render.yaml` parses as YAML and passes Render's current JSON Schema. Ruff check, Ruff formatting check, and mypy completed successfully in the last run.
 - Verification was intentionally stopped when the user asked to skip tests. The latest pytest run reached 35% before interruption; the previous run completed 202 tests but failed the configured `app/core` coverage threshold. Frontend tests/build and the localhost deployment-verification script were not run for this deployment task.
-- Left: the user must push the files, apply the Blueprint in Render, disable Supabase Data API, set the final Render URLs after first deploy, and run any desired post-deploy checks. See `docs/DEPLOYMENT.md`.
+- Left: provide SMTP settings to enable email, authorize the billed reminder cron if desired, and supply the demo password if authenticated production verification is wanted. The test suite and deployment verifier were intentionally not run. See `docs/DEPLOYMENT.md`.
