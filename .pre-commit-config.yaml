@@ -1,0 +1,28 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: eslint
+        name: eslint
+        entry: node frontend/node_modules/eslint/bin/eslint.js
+        language: system
+        types_or: [javascript, jsx, ts, tsx]
+        files: ^frontend/
+      - id: prettier
+        name: prettier
+        entry: node frontend/node_modules/prettier/bin/prettier.cjs --ignore-path frontend/.prettierignore --check
+        language: system
+        types_or: [javascript, jsx, ts, tsx, json, yaml, markdown]
+        files: ^(frontend/|docs/|.*\.ya?ml$|.*\.json$)
+
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args: [--baseline, .secrets.baseline]

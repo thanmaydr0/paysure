@@ -1,0 +1,9 @@
+{
+  "name": "paysure-quality-runner",
+  "private": true,
+  "scripts": {
+    "verify": "node scripts/run-quality.mjs",
+    "test": "npm run verify",
+    "secret-scan": "node scripts/secret-scan.mjs"
+  }
+}

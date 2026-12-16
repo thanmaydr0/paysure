@@ -1,0 +1,89 @@
+:root {
+  /* RGB channels for Tailwind opacity modifiers */
+  --rgb-canvas: 246 245 241;
+  --rgb-surface: 255 255 255;
+  --rgb-subtle: 251 250 247;
+  --rgb-border: 228 225 216;
+  --rgb-border-control: 148 143 131;
+  --rgb-ink: 27 27 24;
+  --rgb-secondary: 95 92 83;
+  --rgb-tertiary: 113 109 99;
+
+  --rgb-accent: 15 92 84;
+  --rgb-accent-hover: 11 70 64;
+  --rgb-accent-tint: 228 240 238;
+  --rgb-accent-border: 181 211 206;
+
+  --rgb-ok: 47 107 63;
+  --rgb-ok-tint: 234 243 236;
+  --rgb-ok-border: 189 216 195;
+
+  --rgb-warn: 154 98 0;
+  --rgb-warn-tint: 251 245 232;
+  --rgb-warn-border: 230 210 165;
+
+  --rgb-danger: 163 44 44;
+  --rgb-danger-hover: 134 34 34;
+  --rgb-danger-tint: 249 235 235;
+  --rgb-danger-border: 226 186 186;
+
+  --rgb-info: 45 90 123;
+  --rgb-info-tint: 234 241 246;
+  --rgb-info-border: 186 207 224;
+
+  /* Surfaces & Ink */
+  --color-canvas: #f6f5f1;
+  --color-surface: #ffffff;
+  --color-subtle: #fbfaf7;
+  --color-border: #e4e1d8;
+  --color-border-control: #948f83;
+  --color-ink: #1b1b18;
+  --color-secondary: #5f5c53;
+  --color-tertiary: #716d63;
+
+  /* Single Accent */
+  --color-accent: #0f5c54;
+  --color-accent-hover: #0b4640;
+  --color-accent-tint: #e4f0ee;
+  --color-accent-border: #b5d3ce;
+
+  /* Desaturated Semantic Tones */
+  --color-ok: #2f6b3f;
+  --color-ok-tint: #eaf3ec;
+  --color-ok-border: #bdd8c3;
+
+  --color-warn: #9a6200;
+  --color-warn-tint: #fbf5e8;
+  --color-warn-border: #e6d2a5;
+
+  --color-danger: #a32c2c;
+  --color-danger-hover: #862222;
+  --color-danger-tint: #f9ebeb;
+  --color-danger-border: #e2baba;
+
+  --color-info: #2d5a7b;
+  --color-info-tint: #eaf1f6;
+  --color-info-border: #bacfe0;
+
+  /* Neutral skeleton & muted chart tokens */
+  --color-skeleton: #eae7de;
+  --chart-teal: #0f5c54;
+  --chart-slate: #2d5a7b;
+  --chart-ochre: #9a6200;
+  --chart-brick: #a32c2c;
+  --chart-sage: #4d7c5b;
+  --chart-sand: #8a795d;
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Elevation */
+  --radius-control: 4px;
+  --radius-panel: 6px;
+  --shadow-floating: 0 8px 24px -4px rgba(27, 27, 24, 0.1), 0 2px 6px -1px rgba(27, 27, 24, 0.05);
+
+  /* Motion */
+  --motion-fast: 120ms;
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

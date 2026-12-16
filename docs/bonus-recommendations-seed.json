@@ -1,0 +1,80 @@
+{
+  "data": {
+    "items": [
+      {
+        "id": "subscription-6-zero-usage",
+        "type": "zero_usage",
+        "severity": "high",
+        "title": "Consider cancelling Endpoint Security",
+        "explanation": "0 of 20 licenses are used; the current monthly-equivalent cost is 3000.00.",
+        "subscription_ids": [
+          6
+        ],
+        "asset_ids": [],
+        "estimated_monthly_saving": "3000.00",
+        "action_hint": "Confirm there is no required workload, then cancel at renewal."
+      },
+      {
+        "id": "subscription-5-overdue-renewal",
+        "type": "overdue_renewal",
+        "severity": "warning",
+        "title": "Check the overdue renewal for Customer CRM",
+        "explanation": "The renewal date was 3 days ago (2026-12-12).",
+        "subscription_ids": [
+          5
+        ],
+        "asset_ids": [],
+        "estimated_monthly_saving": null,
+        "action_hint": "Confirm the renewal date and update the subscription record."
+      },
+      {
+        "id": "subscription-5-low-utilization",
+        "type": "low_utilization",
+        "severity": "medium",
+        "title": "Reduce licenses for Customer CRM",
+        "explanation": "6 of 20 licenses are used (30.0%). Keeping a 10% buffer suggests 7 licenses; estimated monthly saving is 6500.00 from 10000.00 per month.",
+        "subscription_ids": [
+          5
+        ],
+        "asset_ids": [],
+        "estimated_monthly_saving": "6500.00",
+        "action_hint": "Confirm with the team, then reduce the purchased license count."
+      },
+      {
+        "id": "subscription-8-low-utilization",
+        "type": "low_utilization",
+        "severity": "medium",
+        "title": "Reduce licenses for Team Messaging",
+        "explanation": "2 of 10 licenses are used (20.0%). Keeping a 10% buffer suggests 3 licenses; estimated monthly saving is 4200.00 from 6000.00 per month.",
+        "subscription_ids": [
+          8
+        ],
+        "asset_ids": [],
+        "estimated_monthly_saving": "4200.00",
+        "action_hint": "Confirm with the team, then reduce the purchased license count."
+      },
+      {
+        "id": "subscription-7-low-utilization",
+        "type": "low_utilization",
+        "severity": "medium",
+        "title": "Reduce licenses for Domain Portfolio",
+        "explanation": "4 of 10 licenses are used (40.0%). Keeping a 10% buffer suggests 5 licenses; estimated monthly saving is 500.00 from 1000.00 per month.",
+        "subscription_ids": [
+          7
+        ],
+        "asset_ids": [],
+        "estimated_monthly_saving": "500.00",
+        "action_hint": "Confirm with the team, then reduce the purchased license count."
+      }
+    ],
+    "summary": {
+      "estimated_monthly_saving": "14200.00",
+      "estimated_annual_saving": "170400.00",
+      "subscriptions_with_savings": 4,
+      "caption": "Savings are estimates. Each subscription contributes at most one saving rule; the highest saving is counted to avoid double-counting."
+    }
+  },
+  "meta": {
+    "caption": "All recommendation figures are estimates based on current records."
+  }
+}

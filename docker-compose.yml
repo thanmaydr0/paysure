@@ -1,0 +1,94 @@
+services:
+  db:
+    image: postgres:16-alpine
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-paysure}
+      POSTGRES_USER: ${POSTGRES_USER:-paysure_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-replace-this-password}
+    volumes:
+      - paysure-postgres:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -h 127.0.0.1 -p 5432 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\"",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-paysure_app}:${POSTGRES_PASSWORD:-replace-this-password}@db:5432/${POSTGRES_DB:-paysure}?sslmode=disable
+      PORT: "8000"
+      SEED_ON_START: ${SEED_ON_START:-true}
+      CORS_ORIGINS: ${DOCKER_CORS_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000,http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173}
+      APP_BASE_URL: ${DOCKER_APP_BASE_URL:-http://localhost:8000}
+      FRONTEND_BASE_URL: ${DOCKER_FRONTEND_BASE_URL:-http://localhost:3000}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ.get(\"PORT\", \"8000\")}/health', timeout=3)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
+      VITE_SHOW_DEMO_HINT: ${VITE_SHOW_DEMO_HINT:-false}
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+
+  reminders:
+    profiles:
+      - reminders
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-paysure_app}:${POSTGRES_PASSWORD:-replace-this-password}@db:5432/${POSTGRES_DB:-paysure}?sslmode=disable
+      APP_BASE_URL: ${DOCKER_APP_BASE_URL:-http://localhost:8000}
+      FRONTEND_BASE_URL: ${DOCKER_FRONTEND_BASE_URL:-http://localhost:3000}
+    command: ["python", "-m", "scripts.reminders_cron"]
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+
+volumes:
+  paysure-postgres:

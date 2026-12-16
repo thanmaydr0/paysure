@@ -1,0 +1,438 @@
+{
+  "/api/dashboard/expenses": {
+    "data": {
+      "assets_by_category": [
+        {
+          "count": 4,
+          "label": "Laptop",
+          "purchase_value": "5350.00"
+        },
+        {
+          "count": 2,
+          "label": "Desktop",
+          "purchase_value": "2250.00"
+        },
+        {
+          "count": 2,
+          "label": "Mobile Phone",
+          "purchase_value": "1100.00"
+        },
+        {
+          "count": 2,
+          "label": "Monitor",
+          "purchase_value": "700.00"
+        },
+        {
+          "count": 2,
+          "label": "Networking Equipment",
+          "purchase_value": "830.00"
+        },
+        {
+          "count": 1,
+          "label": "Accessories",
+          "purchase_value": "240.00"
+        },
+        {
+          "count": 1,
+          "label": "Other",
+          "purchase_value": "2100.00"
+        }
+      ],
+      "assets_by_status": [
+        {
+          "count": 5,
+          "label": "Available",
+          "purchase_value": "3900.00"
+        },
+        {
+          "count": 6,
+          "label": "Assigned",
+          "purchase_value": "6370.00"
+        },
+        {
+          "count": 2,
+          "label": "Under Maintenance",
+          "purchase_value": "2000.00"
+        },
+        {
+          "count": 1,
+          "label": "Retired",
+          "purchase_value": "300.00"
+        }
+      ],
+      "by_category": [
+        {
+          "annual_cost": "144000.00",
+          "category": "Artificial Intelligence",
+          "monthly_cost": "12000.00",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "120000.00",
+          "category": "Cloud Infrastructure",
+          "monthly_cost": "10000.00",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "120000.00",
+          "category": "Other",
+          "monthly_cost": "10000.00",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "120000.00",
+          "category": "Productivity Software",
+          "monthly_cost": "10000.00",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "72000.00",
+          "category": "Communication",
+          "monthly_cost": "6000.00",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "36000.00",
+          "category": "Security",
+          "monthly_cost": "3000.00",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "24000.00",
+          "category": "Developer Tools",
+          "monthly_cost": "2000.00",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "12000.00",
+          "category": "Domain and Hosting",
+          "monthly_cost": "1000.00",
+          "subscription_count": 1
+        }
+      ],
+      "by_provider": [
+        {
+          "annual_cost": "144000.00",
+          "monthly_cost": "12000.00",
+          "provider": "Example AI",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "120000.00",
+          "monthly_cost": "10000.00",
+          "provider": "Example CRM",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "120000.00",
+          "monthly_cost": "10000.00",
+          "provider": "Example Cloud",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "120000.00",
+          "monthly_cost": "10000.00",
+          "provider": "Google",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "72000.00",
+          "monthly_cost": "6000.00",
+          "provider": "Example Messages",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "36000.00",
+          "monthly_cost": "3000.00",
+          "provider": "Example Security",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "24000.00",
+          "monthly_cost": "2000.00",
+          "provider": "GitHub",
+          "subscription_count": 1
+        },
+        {
+          "annual_cost": "12000.00",
+          "monthly_cost": "1000.00",
+          "provider": "Example Domains",
+          "subscription_count": 1
+        }
+      ],
+      "license_utilization": [
+        {
+          "low": false,
+          "name": "AI API",
+          "provider": "Example AI",
+          "subscription_id": 4,
+          "total": 10,
+          "unused": 0,
+          "used": 10,
+          "utilization_percent": 100.0
+        },
+        {
+          "low": false,
+          "name": "Google Workspace",
+          "provider": "Google",
+          "subscription_id": 1,
+          "total": 20,
+          "unused": 2,
+          "used": 18,
+          "utilization_percent": 90.0
+        },
+        {
+          "low": false,
+          "name": "Cloud Hosting",
+          "provider": "Example Cloud",
+          "subscription_id": 3,
+          "total": 15,
+          "unused": 7,
+          "used": 8,
+          "utilization_percent": 53.333333333333336
+        },
+        {
+          "low": false,
+          "name": "GitHub",
+          "provider": "GitHub",
+          "subscription_id": 2,
+          "total": 12,
+          "unused": 6,
+          "used": 6,
+          "utilization_percent": 50.0
+        },
+        {
+          "low": true,
+          "name": "Domain Portfolio",
+          "provider": "Example Domains",
+          "subscription_id": 7,
+          "total": 10,
+          "unused": 6,
+          "used": 4,
+          "utilization_percent": 40.0
+        },
+        {
+          "low": true,
+          "name": "Customer CRM",
+          "provider": "Example CRM",
+          "subscription_id": 5,
+          "total": 20,
+          "unused": 14,
+          "used": 6,
+          "utilization_percent": 30.0
+        },
+        {
+          "low": true,
+          "name": "Team Messaging",
+          "provider": "Example Messages",
+          "subscription_id": 8,
+          "total": 10,
+          "unused": 8,
+          "used": 2,
+          "utilization_percent": 20.0
+        },
+        {
+          "low": true,
+          "name": "Endpoint Security",
+          "provider": "Example Security",
+          "subscription_id": 6,
+          "total": 20,
+          "unused": 20,
+          "used": 0,
+          "utilization_percent": 0.0
+        }
+      ],
+      "monthly_vs_budget": []
+    }
+  },
+  "/api/dashboard/summary": {
+    "data": {
+      "active_subscriptions": 8,
+      "annual_subscription_expense": "648000.00",
+      "as_of_date": "2026-12-15",
+      "assets_under_maintenance": 2,
+      "assets_warranty_expiring_within_30_days": 3,
+      "assigned_assets": 6,
+      "available_assets": 5,
+      "budget_month_amount": "100000.00",
+      "budget_remaining": "46000.00",
+      "budget_used_percent": 54.0,
+      "generated_at": "2026-12-15T11:09:26.159601+05:30",
+      "low_utilization_subscriptions": 4,
+      "monthly_subscription_expense": "54000.00",
+      "monthly_unused_license_cost": "22066.67",
+      "overdue_subscription_renewals": 1,
+      "purchase_value_excluding_retired": "12270.00",
+      "retired_assets": 1,
+      "subscriptions_renewing_within_30_days": 4,
+      "total_asset_purchase_value": "12570.00",
+      "total_assets": 14,
+      "total_unused_licenses": 63
+    }
+  },
+  "/api/dashboard/upcoming-renewals": {
+    "data": {
+      "overdue": [
+        {
+          "auto_renewal": true,
+          "billing_cycle": "Half-Yearly",
+          "cost": "60000.00",
+          "days_until": -3,
+          "id": 5,
+          "monthly_equivalent": "10000.00",
+          "name": "Customer CRM",
+          "next_renewal_date": "2026-12-12",
+          "provider": "Example CRM"
+        }
+      ],
+      "upcoming": [
+        {
+          "auto_renewal": true,
+          "billing_cycle": "Monthly",
+          "cost": "10000.00",
+          "days_until": 3,
+          "id": 1,
+          "monthly_equivalent": "10000.00",
+          "name": "Google Workspace",
+          "next_renewal_date": "2026-12-18",
+          "provider": "Google"
+        },
+        {
+          "auto_renewal": true,
+          "billing_cycle": "Yearly",
+          "cost": "24000.00",
+          "days_until": 9,
+          "id": 2,
+          "monthly_equivalent": "2000.00",
+          "name": "GitHub",
+          "next_renewal_date": "2026-12-24",
+          "provider": "GitHub"
+        },
+        {
+          "auto_renewal": true,
+          "billing_cycle": "Quarterly",
+          "cost": "30000.00",
+          "days_until": 18,
+          "id": 3,
+          "monthly_equivalent": "10000.00",
+          "name": "Cloud Hosting",
+          "next_renewal_date": "2027-01-02",
+          "provider": "Example Cloud"
+        },
+        {
+          "auto_renewal": false,
+          "billing_cycle": "Monthly",
+          "cost": "12000.00",
+          "days_until": 28,
+          "id": 4,
+          "monthly_equivalent": "12000.00",
+          "name": "AI API",
+          "next_renewal_date": "2027-01-12",
+          "provider": "Example AI"
+        }
+      ],
+      "window_end": "2027-01-14"
+    }
+  },
+  "/api/dashboard/warranty-expiries": {
+    "data": {
+      "overdue": [
+        {
+          "asset_category": "Monitor",
+          "asset_code": "AST-008",
+          "asset_name": "Spare monitor",
+          "asset_status": "Available",
+          "assigned_employee": null,
+          "assigned_employee_id": null,
+          "brand": "Acer",
+          "created_at": "2026-12-15T11:09:24.066780+05:30",
+          "days_until": -12,
+          "id": 13,
+          "model": "Vero B247Y",
+          "notes": "Available spare monitor.",
+          "purchase_date": "2026-06-18",
+          "purchase_price": "280.00",
+          "serial_number": "ACR-H8",
+          "updated_at": "2026-12-15T11:09:24.066780+05:30",
+          "warranty_expiry_date": "2026-12-03",
+          "warranty_status": "Expired"
+        }
+      ],
+      "upcoming": [
+        {
+          "asset_category": "Laptop",
+          "asset_code": "AST-001",
+          "asset_name": "Engineering laptop",
+          "asset_status": "Assigned",
+          "assigned_employee": {
+            "employee_id": "PA-1001",
+            "employee_name": "Aarav Menon",
+            "id": 1
+          },
+          "assigned_employee_id": 1,
+          "brand": "Lenovo",
+          "created_at": "2026-12-15T11:09:24.066780+05:30",
+          "days_until": 4,
+          "id": 2,
+          "model": "ThinkPad T14",
+          "notes": "Issued for software development.",
+          "purchase_date": "2025-04-24",
+          "purchase_price": "1600.00",
+          "serial_number": "T14-A1",
+          "updated_at": "2026-12-15T11:09:24.066780+05:30",
+          "warranty_expiry_date": "2026-12-19",
+          "warranty_status": "Expiring soon"
+        },
+        {
+          "asset_category": "Laptop",
+          "asset_code": "AST-002",
+          "asset_name": "Engineering travel laptop",
+          "asset_status": "Assigned",
+          "assigned_employee": {
+            "employee_id": "PA-1001",
+            "employee_name": "Aarav Menon",
+            "id": 1
+          },
+          "assigned_employee_id": 1,
+          "brand": "Apple",
+          "created_at": "2026-12-15T11:09:24.066780+05:30",
+          "days_until": 12,
+          "id": 1,
+          "model": "MacBook Air",
+          "notes": "Second device held by the same employee for travel.",
+          "purchase_date": "2025-10-21",
+          "purchase_price": "1400.00",
+          "serial_number": "MBA-B2",
+          "updated_at": "2026-12-15T11:09:24.066780+05:30",
+          "warranty_expiry_date": "2026-12-27",
+          "warranty_status": "Expiring soon"
+        },
+        {
+          "asset_category": "Desktop",
+          "asset_code": "AST-003",
+          "asset_name": "Finance desktop",
+          "asset_status": "Assigned",
+          "assigned_employee": {
+            "employee_id": "PA-1002",
+            "employee_name": "Diya Shah",
+            "id": 2
+          },
+          "assigned_employee_id": 2,
+          "brand": "Dell",
+          "created_at": "2026-12-15T11:09:24.066780+05:30",
+          "days_until": 27,
+          "id": 3,
+          "model": "OptiPlex 7010",
+          "notes": "Finance workstation.",
+          "purchase_date": "2025-08-02",
+          "purchase_price": "900.00",
+          "serial_number": "OPT-C3",
+          "updated_at": "2026-12-15T11:09:24.066780+05:30",
+          "warranty_expiry_date": "2027-01-11",
+          "warranty_status": "Expiring soon"
+        }
+      ],
+      "window_end": "2027-01-14"
+    }
+  }
+}
