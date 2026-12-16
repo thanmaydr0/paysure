@@ -34,15 +34,4 @@ export default defineConfig({
       },
     },
   },
-  build: {
-    rolldownOptions: {
-      output: {
-        codeSplitting: {
-          groups: [
-            { name: 'dependencies', test: /node_modules[\\/]/, minSize: 20_000, maxSize: 350_000 },
-          ],
-        },
-      },
-    },
-  },
 });

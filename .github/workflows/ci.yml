@@ -224,7 +224,7 @@ jobs:
           echo ""
           SUMMARY_JSON=$(curl -fsS http://127.0.0.1:8000/dashboard/summary -H "Authorization: Bearer $TOKEN")
           echo "$SUMMARY_JSON"
-          python3 -c 'import json, sys; d = json.load(sys.stdin)["data"]; assert d["total_assets"] == 14 and d["active_subscriptions"] == 8, d'
+          python3 -c 'import json, sys; d = json.load(sys.stdin)["data"]; assert d["total_assets"] == 14 and d["active_subscriptions"] == 8, d' <<< "$SUMMARY_JSON"
           docker compose --profile reminders run --rm --no-deps -T reminders python -m scripts.reminders_cron --once
       - name: Collect Docker Compose logs on failure
         if: failure()

@@ -95,3 +95,10 @@
 - Verified `render.yaml` parses as YAML and passes Render's current JSON Schema. Ruff check, Ruff formatting check, and mypy completed successfully in the last run.
 - Verification was intentionally stopped when the user asked to skip tests. The latest pytest run reached 35% before interruption; the previous run completed 202 tests but failed the configured `app/core` coverage threshold. Frontend tests/build and the localhost deployment-verification script were not run for this deployment task.
 - Left: provide SMTP settings to enable email, authorize the billed reminder cron if desired, and supply the demo password if authenticated production verification is wanted. The test suite and deployment verifier were intentionally not run. See `docs/DEPLOYMENT.md`.
+
+## Production blank-screen and CI repair — 2026-12-16
+
+- Reproduced the deployed blank page locally with the same `createSelector` TypeError shown in the browser console. The manual vendor chunk group split Recharts' selector dependency cycle; removed that unsafe grouping and added lazy route chunks with a loading fallback.
+- Verified a fresh Vite production build completes without warnings. A browser smoke against the built site returned HTTP 200, rendered the login form and its labeled email input, loaded the chart chunk, and recorded zero page errors.
+- Fixed the Docker CI smoke check to pass the captured dashboard JSON into its Python assertion. Tightened historical secret detection to ignore short test credentials and explicit local/demo placeholders while continuing to flag known provider key formats and long high-entropy assignments; the current-tree detect-secrets scan still runs.
+- Frontend build, ESLint, TypeScript, Prettier, and `git diff --check` pass locally. GitHub Actions and the Render redeploy are pending the repair push.

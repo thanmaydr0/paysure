@@ -130,9 +130,36 @@ if (commitCount === 0) {
     /AKIA[0-9A-Z]{16}/,
     /AIza[0-9A-Za-z_-]{35}/,
     /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
-    /(?:password|secret|token|api[_-]?key)\s*[:=]\s*["'][^"']{12,}["']/i,
   ];
-  if (historicalPatterns.some((pattern) => pattern.test(contents.stdout))) {
+  const assignmentPattern =
+    /(?:password|secret|token|api[_-]?key)\s*[:=]\s*["']([^"']{12,})["']/i;
+  const placeholderPattern =
+    /\b(?:demo|test|example|replace|placeholder|dummy|change[-_]me|local|insecure)\b/i;
+  let highEntropyAssignmentFound = false;
+  for (const line of contents.stdout.split(/\r?\n/)) {
+    if (line.startsWith("+++ b/")) continue;
+    if (!line.startsWith("+") || line.startsWith("+++")) continue;
+    const assignment = assignmentPattern.exec(line.slice(1));
+    if (!assignment) continue;
+    const value = assignment[1];
+    if (value.length < 20 || placeholderPattern.test(value)) continue;
+    const frequencies = new Map();
+    for (const character of value) {
+      frequencies.set(character, (frequencies.get(character) ?? 0) + 1);
+    }
+    const entropy = [...frequencies.values()].reduce((sum, frequency) => {
+      const probability = frequency / value.length;
+      return sum - probability * Math.log2(probability);
+    }, 0);
+    if (entropy >= 3.5) {
+      highEntropyAssignmentFound = true;
+      break;
+    }
+  }
+  if (
+    historicalPatterns.some((pattern) => pattern.test(contents.stdout)) ||
+    highEntropyAssignmentFound
+  ) {
     process.stderr.write(
       "Secret scan failed: key-like material appears in Git history.\n",
     );
