@@ -54,6 +54,7 @@ async function signIn(page: Page, email = 'admin@example.test'): Promise<void> {
   );
   await page.goto('/');
   await expect(page).not.toHaveURL(/\/login/);
+  await expect(page.getByRole('button', { name: /Search.*Ctrl K/ })).toBeVisible();
 }
 
 test('CSV export uses filtered rows and preserves the server filename and header', async ({

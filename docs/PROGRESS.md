@@ -78,7 +78,7 @@
 - Build the remaining `/settings/profile` page.
 
 - Docker image builds and Compose startup remain unverified because Docker is unavailable in this environment.
-- Candidate identity and contact details still need to be entered in the final submission.
+- Candidate identity and contact details were provided and included in the submission PDF at `output/pdf/PayAssured_Submission_Thanmay_DR.pdf`.
 
 ## Production deployment preparation — 2026-12-16
 
@@ -101,4 +101,17 @@
 - Reproduced the deployed blank page locally with the same `createSelector` TypeError shown in the browser console. The manual vendor chunk group split Recharts' selector dependency cycle; removed that unsafe grouping and added lazy route chunks with a loading fallback.
 - Verified a fresh Vite production build completes without warnings. A browser smoke against the built site returned HTTP 200, rendered the login form and its labeled email input, loaded the chart chunk, and recorded zero page errors.
 - Fixed the Docker CI smoke check to pass the captured dashboard JSON into its Python assertion. Tightened historical secret detection to ignore short test credentials and explicit local/demo placeholders while continuing to flag known provider key formats and long high-entropy assignments; the current-tree detect-secrets scan still runs.
-- Frontend build, ESLint, TypeScript, Prettier, and `git diff --check` pass locally. GitHub Actions and the Render redeploy are pending the repair push.
+- Frontend build (no warnings), ESLint, TypeScript, Prettier, and `git diff --check` pass locally. The secret scanner passes locally with zero findings across 242 files and no key-like strings in Git history.
+- Pushed repair commit `84b7ff5`; Render deploy `dep-dch6l2on74is73b3e4ng` is live. A production browser check confirms `/login` returns HTTP 200, displays the sign-in form and labeled email input, and has no page errors.
+- GitHub Actions run 5 on commit `84b7ff5` reported the command-palette timing race and disabled-text contrast issue. Both fixes now pass the complete local Playwright suite; the fixes have not been committed or pushed yet.
+
+## Submission PDF — 2026-12-16
+
+- Prepared `output/pdf/PayAssured_Submission_Thanmay_DR.pdf` with the supplied candidate contact details, repository and live links, product summary, five project screenshots, architecture and production notes. Sample records are identified as illustrative; no secrets or demo passwords are included.
+- Confirmed the PDF is five A4 pages and rendered and visually reviewed every page for clipping, layout, and screenshot placement.
+
+## Frontend CI failure fixes — 2026-12-16
+
+- Fixed disabled button text contrast by using the normal secondary text color for disabled secondary and ghost buttons; this keeps labels readable while async actions are loading.
+- Hardened the bonus E2E sign-in helper to wait for the authenticated workspace search control before sending keyboard shortcuts. This prevents Ctrl+K from firing on the protected-route session spinner before the workspace mounts.
+- Verified ESLint, TypeScript, Prettier, Vitest (103 tests), and the production build. The complete Playwright suite passes all 15 flows, including the command-palette keyboard navigation, serious/critical accessibility audit, and mobile/desktop overflow checks.
